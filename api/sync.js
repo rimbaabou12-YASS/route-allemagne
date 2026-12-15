@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
       if (!b || typeof b !== 'object') return res.status(400).json({ error: 'invalide' });
       const days = Array.isArray(b.days) ? b.days.filter(isDate).slice(-1000) : [];
       const docs = Array.isArray(b.docs) && b.docs.length === 6 ? b.docs.map(Boolean) : [false, false, false, false, false, false];
-      const words = Array.isArray(b.words) ? b.words.filter((n) => Number.isInteger(n)).slice(0, 100) : [];
+      const words = Array.isArray(b.words) ? b.words.filter((w) => typeof w === 'string' && w.length <= 40).slice(0, 100) : [];
       const state = {
         welcomed: !!b.welcomed,
         lvl: Math.max(0, Math.min(3, parseInt(b.lvl, 10) || 0)),
