@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Suivi de Yassine</title>
+<style>
+:root{--bg:#F2F5F8;--card:#fff;--fg:#13202C;--mut:#52606D;--acc:#0B4B8F;--ok:#1B7F4B}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1720;--card:#16222E;--fg:#EAF0F5;--mut:#9FB0BF;--acc:#6FB1F2;--ok:#55C58A}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+main{max-width:560px;margin:auto;display:grid;gap:12px}
+h1{font-size:22px;margin:0}.card{background:var(--card);border-radius:14px;padding:14px 16px}
+.mut{color:var(--mut);font-size:14px}.big{font-size:28px;font-weight:700;color:var(--acc)}
+.row{display:flex;gap:10px}.row>div{flex:1}ul{margin:6px 0 0;padding-left:18px}
+</style></head><body><main>
+<h1>Suivi de Yassine</h1><div id="o" class="mut">Chargement…</div>
+</main><script>
+var LV=['Débutant (en cours de A1)','A1 validé','A2 validé','B1 validé'],DOCS=['Passeport valide','Permis de conduire C et CE (original)','CV simple','Attestation d’expérience de conduite','Photos d’identité','Attestation de niveau d’allemand'];
+function pad(n){return n<10?'0'+n:''+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function streak(days){var s={},i;days.forEach(function(x){s[x]=1});var d=new Date(),n=0;if(!s[iso(d)])d.setDate(d.getDate()-1);while(s[iso(d)]){n++;d.setDate(d.getDate()-1)}return n}
+fetch('/api/sync',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+ var s=j.state,o=document.getElementById('o');o.className='';
+ if(!s){o.innerHTML='<div class="card">Yassine n’a pas encore ouvert le site.</div>';return}
+ var u=new Date(s.updated),dd=Math.floor((Date.now()-s.updated)/864e5);
+ var docs=DOCS.map(function(t,k){return '<li>'+(s.docs[k]?'✅ ':'⬜ ')+t+'</li>'}).join('');
+ var last=s.days.length?s.days.slice().sort().pop():'jamais';
+ o.innerHTML='<div class="card"><div class="mut">Niveau</div><div class="big">'+LV[s.lvl]+'</div><div class="mut">Niveau actuel depuis le '+s.pstart+'</div></div>'
+ +'<div class="row"><div class="card"><div class="big">'+streak(s.days)+'</div><div class="mut">jours d’affilée</div></div><div class="card"><div class="big">'+s.days.length+'</div><div class="mut">séances</div></div><div class="card"><div class="big">'+s.words.length+'</div><div class="mut">mots appris</div></div></div>'
+ +'<div class="card"><b>Documents ('+s.docs.filter(Boolean).length+' sur 6)</b><ul style="list-style:none;padding:0">'+docs+'</ul></div>'
+ +'<div class="card mut">Dernière séance : '+last+'<br>Dernière mise à jour : '+u.toLocaleString('fr-FR')+(dd>=3?'<br><b style="color:#B45309">Pas d’activité depuis '+dd+' jours : pense à le relancer.</b>':'')+'</div>';
+}).catch(function(){document.getElementById('o').textContent='Impossible de charger.'});
+</script></body></html>

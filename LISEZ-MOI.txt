@@ -1,0 +1,6 @@
+MISE EN LIGNE SUR VERCEL (gratuit)
+1. vercel.com > Add New > Project > "Import" ce dossier (ou glisser-déposer via GitHub : mets ces fichiers dans ton dépôt et importe le dépôt).
+2. Dans le projet : Storage > Create > Upstash (Redis) > Free > Connect to project. Les variables sont ajoutées toutes seules.
+3. Deployments > Redeploy (pour que les variables soient prises en compte).
+Site de Yassine : https://TON-PROJET.vercel.app/
+Ta page de suivi : https://TON-PROJET.vercel.app/rim.html
