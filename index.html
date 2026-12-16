@@ -206,7 +206,7 @@ function vBienvenue(){
   +'<div class="small" style="color:#C9DDF2">On commence au niveau A1, puisque tu connais déjà quelques mots.</div></div>'
   +'<div style="flex:1"></div>'
   +micBar()
-  +'<button type="button" class="btn" data-act="start" style="background:#FFFFFF;color:#0B4B8F;min-height:56px;font-size:18px;font-weight:700"><span class="ar" dir="rtl" lang="ar">نبداو!</span></button>';
+  +'<button type="button" class="btn" data-act="start" style="background:#FFFFFF;color:#0B4B8F;min-height:56px;font-size:18px;font-weight:700"><span class="ar" dir="rtl" lang="ar">نبداو!</span></button>'+'<div class="small" style="color:#C9DDF2;text-align:center;opacity:.8">Version 16 déc. 08:45</div>';
 }
 function weekHtml(){
   var t=today(),dow=(new Date().getDay()+6)%7,start=addDays(t,-dow),L=['L','M','M','J','V','S','D'],h='<div class="week">';
@@ -374,7 +374,7 @@ function vSuivi(){
   +'<div class="small mut">À préparer en attendant ton A2, pour être prêt le jour venu. Un à la fois, coche quand c’est prêt.</div>'
   +ar('حضّر الأوراق شوية شوية، وكي توصل A2 تلقى روحك حاضر.','font-weight:500;font-size:15px;color:var(--acc-tx)')+docs+'</div>'
   +'<button type="button" class="btn'+(done?' ok':'')+'" data-act="today"'+(done?' disabled aria-disabled="true" style="pointer-events:none"':'')+'>'+(done?'Bravo, séance notée':'J’ai fait ma séance d’aujourd’hui')+'</button>'
-  +'<div class="small mut">Personne d’autre que toi et Rim ne voit ta progression.</div>';
+  +'<div class="small mut">Personne d’autre que toi et Rim ne voit ta progression.</div><div class="small mut" style="text-align:center;opacity:.7">Version 16 déc. 08:45</div>';
 }
 
 // ---------- routeur ----------
